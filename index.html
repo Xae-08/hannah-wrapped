@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our Relationship 2026 Wrapped</title>
+<meta name="claude:search" content="A swipeable Spotify Wrapped style love story for a girlfriend. Animated slides show the relationship year, nights spent talking, how many times each said I love you, an endless scrolling wall of I love you, and a love letter. Cute, passionate and funny.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Caveat:wght@500;700&display=swap">
+<style>
+:root{--bg:#1c0620;--ink:#fff5f9;--rose:#ff4d8d;--gold:#ffc857;--red:#ff2e4d;--blush:#ffd0e2;--plum:#4a0e4e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c0620}}
+:root[data-theme="dark"]{--bg:#1c0620}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Fredoka',system-ui,sans-serif;touch-action:manipulation}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+#app{position:fixed;inset:0;overflow:hidden}
+#bars{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;display:flex;gap:4px;z-index:20}
+#bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+#bars i b{display:block;height:100%;width:0;background:#fff}
+#bars i.done b{width:100%}
+#bars i.cur b{animation:fill 7s linear forwards}
+@keyframes fill{to{width:100%}}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#hearts span{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 28px 60px;opacity:0;pointer-events:none;transition:opacity .5s;z-index:2;overflow:hidden}
+.slide.on{opacity:1}
+.slide>*{opacity:0}
+.slide.on>*{animation:pop .8s cubic-bezier(.2,1.4,.4,1) forwards}
+.slide.on>*:nth-child(2){animation-delay:.35s}.slide.on>*:nth-child(3){animation-delay:.8s}
+.slide.on>*:nth-child(4){animation-delay:1.3s}.slide.on>*:nth-child(5){animation-delay:1.9s}.slide.on>*:nth-child(6){animation-delay:2.5s}
+@keyframes pop{from{opacity:0;transform:scale(.4) translateY(40px) rotate(-6deg)}to{opacity:1;transform:none}}
+.s0{background:radial-gradient(circle at 30% 20%,#ff4d8d,transparent 55%),radial-gradient(circle at 80% 85%,#7b2cbf,transparent 55%),#2a0a2e}
+.s1{background:linear-gradient(160deg,#ff9a3c,#ff2e6e)}
+.s2{background:linear-gradient(180deg,#1b0b4a,#5b1a8f 60%,#ff4d8d)}
+.s3{background:linear-gradient(150deg,#ffc857,#ff6b6b 70%)}
+.s4{background:#12000f;padding:0}
+.s5{background:linear-gradient(160deg,#00c2a8,#6a4cff)}
+.s6{background:radial-gradient(circle at 50% 30%,#ff4d8d,#3a0a40 75%)}
+h1{font-size:clamp(40px,12vw,64px);line-height:1.05;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,7.5vw,38px);line-height:1.15;font-weight:600;text-wrap:balance}
+.small{font-size:17px;opacity:.9;margin-top:14px;font-weight:400}
+.big{font-size:clamp(84px,30vw,150px);font-weight:700;line-height:1;margin:10px 0;text-shadow:0 6px 0 rgba(0,0,0,.18)}
+.emoji{font-size:64px;display:inline-block;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+.pill{display:inline-block;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.45);padding:8px 18px;border-radius:99px;margin:5px;font-size:17px}
+.wob{animation:wob 3s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.vs{display:flex;gap:14px;width:100%;max-width:420px;margin-top:16px}
+.vs div{flex:1;background:rgba(0,0,0,.22);border-radius:24px;padding:18px 8px}
+.vs b{display:block;font-size:56px;line-height:1}
+.vs.w div:last-child{background:#fff;color:#c2185b;transform:scale(1.06)}
+.cols{position:absolute;inset:0;display:flex;gap:0}
+.col{flex:1;overflow:hidden;position:relative}
+.col div{position:absolute;left:0;right:0;top:0;text-align:center;font-weight:700;line-height:1.15;white-space:nowrap;animation:scroll linear infinite}
+.col p{margin:0;line-height:1.2;padding:2px 0}
+.cols{z-index:2;background:#12000f;flex-direction:column}
+.row{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center}
+.rin{display:flex;white-space:nowrap;font-weight:700;line-height:1;width:max-content;animation:lx linear infinite}
+.rin.r{animation-name:rx}
+.rin span{padding-right:.6em}
+@keyframes lx{to{transform:translateX(-50%)}}
+@keyframes rx{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.final{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;background:radial-gradient(circle at 50% 30%,#ff4d8d,#3a0a40 75%)}
+#wall>*{opacity:1}
+#wall.on>*{animation:none}
+#wall.on>.cols{animation:away 1.2s 8s cubic-bezier(.6,0,.4,1) forwards}
+#wall.on .final h1{animation:pop .8s 9s both}
+#wall.on .final h2{animation:pop .8s 10.2s both}
+@keyframes away{to{transform:translateY(105%)}}
+@keyframes scroll{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.over span{background:rgba(18,0,15,.82);padding:18px 24px;border-radius:26px;font-size:30px;font-weight:700;opacity:0;animation:pop .8s 5s forwards}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:420px;margin-top:18px}
+.card{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);border-radius:22px;padding:16px 10px;font-size:15px}
+.card b{display:block;font-size:22px;margin-top:4px}
+.card:nth-child(odd){animation:wob 4s ease-in-out infinite}.card:nth-child(even){animation:wob 4s -2s ease-in-out infinite}
+.letter{font-family:'Caveat',cursive;font-size:clamp(25px,7.2vw,32px);line-height:1.3;font-weight:500;max-width:420px;min-height:230px;text-align:left;white-space:pre-wrap}
+.sign{font-family:'Caveat',cursive;font-size:36px;margin-top:14px;color:var(--gold)}
+button{font:inherit;font-weight:600;font-size:18px;color:#c2185b;background:#fff;border:0;border-radius:99px;padding:12px 28px;margin-top:20px;cursor:pointer;position:relative;z-index:25}
+.hint{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:0;right:0;text-align:center;font-size:14px;opacity:.65;z-index:20;pointer-events:none}
+
+@keyframes hue{50%{filter:hue-rotate(22deg) saturate(1.15)}}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#petals svg{position:absolute;top:-90px;animation:fall linear forwards;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+@keyframes fall{25%{margin-left:30px}50%{margin-left:-30px}75%{margin-left:30px}to{transform:translate(var(--dx),115vh) rotate(var(--rot))}}
+.corner{position:fixed;width:120px;height:120px;pointer-events:none;z-index:4;animation:spin 40s linear infinite}
+.c1{top:-35px;left:-35px}.c2{top:-35px;right:-35px;animation-direction:reverse,normal}.c3{bottom:-35px;left:-35px;animation-direction:reverse,normal}.c4{bottom:-35px;right:-35px}
+@keyframes spin{to{rotate:360deg}}
+@keyframes bloom{50%{scale:1.18}}
+@keyframes float{50%{transform:translateY(-9px) rotate(-1.5deg)}}
+@keyframes throb{50%{transform:scale(1.12)}}
+@keyframes sway{50%{transform:rotate(12deg) scale(1.12)}}
+.slide.on.alive>*{opacity:1}
+
+.mybox{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;background:#fff;color:#c2185b;border-radius:28px;padding:16px 26px;text-align:center;white-space:nowrap;box-shadow:0 0 0 6px #ff4d8d,0 10px 40px rgba(0,0,0,.6)}
+.mybox b{display:block;font-size:64px;line-height:1}
+.mybox span{font-size:18px;font-weight:600}
+#wall.on .mybox{animation:bshake .09s linear infinite,bgrow 7.5s ease-in forwards}
+@keyframes bshake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-5px,3px) rotate(-1.5deg)}50%{transform:translate(5px,-4px) rotate(1.5deg)}75%{transform:translate(-3px,-3px) rotate(-1deg)}}
+@keyframes bgrow{from{scale:1}to{scale:2.1}}
+.sm{background:linear-gradient(180deg,#140000,#6b0f22)}
+.sa{background:linear-gradient(180deg,#0f0620,#2a1048 60%,#4a1a5e)}
+.sa h1{margin-bottom:12px}
+.ap{font-size:clamp(19px,5.4vw,24px);line-height:1.4;max-width:420px;margin-top:16px;font-weight:500}
+.ap.last{font-size:clamp(28px,8vw,40px);font-weight:700;color:var(--gold);margin-top:24px}
+.slide.shake{animation:shk .12s linear infinite}
+.slide.thud{animation:thud .7s}
+@keyframes shk{0%,100%{transform:translate(0,0)}25%{transform:translate(-7px,4px) rotate(-.4deg)}50%{transform:translate(6px,-5px) rotate(.4deg)}75%{transform:translate(-4px,-4px)}}
+@keyframes thud{0%{transform:none}10%{transform:translate(-20px,14px) rotate(-1deg)}20%{transform:translate(18px,-16px) rotate(1deg)}35%{transform:translate(-11px,9px)}50%{transform:translate(8px,-6px)}70%{transform:translate(-4px,3px)}100%{transform:none}}
+.sm:not(.thud) #mtext{opacity:0!important}
+.slide.thud #mtext{animation:pop .8s .5s both}
+.bloom{display:flex;gap:6px;margin:14px 0}
+.bloom svg{width:38vw;max-width:160px;height:38vw;max-height:160px;animation:sway 3s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.bloom svg+svg{animation-delay:-1.5s}
+@media (prefers-reduced-motion:reduce){.emoji,.wob,.card,.corner,#petals,#app{animation:none}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<div id="bars"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="lotus" viewBox="0 0 100 100"><ellipse cx="50" cy="90" rx="42" ry="7" fill="#2fbf71" opacity=".85"/><g stroke="#fff" stroke-width="1.4"><ellipse cx="50" cy="55" rx="10" ry="32" fill="#ff7eb6" transform="rotate(-68 50 86)"/><ellipse cx="50" cy="55" rx="10" ry="32" fill="#ff7eb6" transform="rotate(68 50 86)"/><ellipse cx="50" cy="55" rx="10" ry="32" fill="#ff9ec7" transform="rotate(-38 50 86)"/><ellipse cx="50" cy="55" rx="10" ry="32" fill="#ff9ec7" transform="rotate(38 50 86)"/><ellipse cx="50" cy="52" rx="11" ry="34" fill="#ffd0e2"/><circle cx="50" cy="40" r="4" fill="#ffc857" stroke="none"/></g></symbol>
+<symbol id="orchid" viewBox="0 0 100 100"><g stroke="#fff" stroke-width="1.2"><ellipse cx="50" cy="27" rx="11" ry="22" fill="#d9a7ff"/><ellipse cx="50" cy="73" rx="10" ry="20" fill="#c77dff" transform="rotate(35 50 50)"/><ellipse cx="50" cy="73" rx="10" ry="20" fill="#c77dff" transform="rotate(-35 50 50)"/><ellipse cx="26" cy="46" rx="24" ry="16" fill="#e9c2ff" transform="rotate(-12 50 50)"/><ellipse cx="74" cy="46" rx="24" ry="16" fill="#e9c2ff" transform="rotate(12 50 50)"/><ellipse cx="50" cy="59" rx="9" ry="12" fill="#ff4d8d"/><circle cx="50" cy="47" r="5" fill="#ffc857"/></g></symbol>
+</defs></svg>
+<div id="petals"></div>
+<svg class="corner c1"><use href="#lotus"/></svg><svg class="corner c2"><use href="#orchid"/></svg><svg class="corner c3"><use href="#orchid"/></svg><svg class="corner c4"><use href="#lotus"/></svg>
+<div id="app">
+
+<section class="slide s0">
+  <div class="emoji">💗</div>
+  <h1>Our Relationship<br>2026 Wrapped</h1>
+  <div class="small" id="cdates"></div>
+  <div class="small">Hannah, this one’s just for you</div>
+</section>
+
+<section class="slide s1">
+  <h2>It all started in late</h2>
+  <div class="big">June</div>
+  <h2 id="talkdays"></h2>
+  <div class="small">and you were already my favorite notification</div>
+</section>
+
+<section class="slide s2">
+  <h2>Then on October 4th you made me the happiest person alive</h2>
+  <div class="big" id="tdays">0</div>
+  <h2>days as your boyfriend</h2>
+  <div class="small">and counting. Forever, actually.</div>
+</section>
+
+<section class="slide s3">
+  <h2>Nights we stayed up just talking</h2>
+  <div class="big" id="nights">0</div>
+  <h2>“ok I’m sleeping now”<br>(we were not)</h2>
+  <div class="small">sleep lost: a lot. worth it: always</div>
+</section>
+
+<section class="slide s5">
+  <h2>This year I told you I love you</h2>
+  <div class="vs"><div><b id="mine">0</b>times</div></div>
+  <h2 style="margin-top:22px" id="l2">And you said it back…</h2>
+  <div class="vs w"><div><b id="hers">0</b>times</div></div>
+  <div class="small" id="l3">okay you win, but hold on…</div>
+</section>
+
+<section class="slide s4" id="wall">
+  <div class="cols" id="cols"><div class="mybox"><b id="cnt">123</b><span>times I said it</span></div></div>
+  <div class="final"><h1>Now I win.</h1><h2>I love you more.</h2></div>
+</section>
+
+<section class="slide s6">
+  <h2>Your Wrapped, Hannah</h2>
+  <div class="grid">
+    <div class="card">Top vibe<b>Cute</b></div>
+    <div class="card">Also top vibe<b>Passionate</b></div>
+    <div class="card">Main role<b>Funniest</b></div>
+    <div class="card">Top emotion<b>Missing you</b></div>
+  </div>
+  <div class="small">Percentile: top 1% girlfriend. Obviously.</div>
+</section>
+
+<section class="slide sm">
+  <h2>Mistakes happened this year</h2>
+  <div class="big" id="mis">9999</div>
+  <h2 id="mtext">okay, just one.<br>but it was one too many.</h2>
+</section>
+
+<section class="slide sa">
+  <h1 style="animation-delay:.4s">I’m sorry, Hannah.</h1>
+  <div class="ap" style="animation-delay:2s">I made a mistake, and I hurt you. I won’t hide behind excuses.</div>
+  <div class="ap" style="animation-delay:4.5s">You deserve someone who protects your heart, not someone who risks it.</div>
+  <div class="ap" style="animation-delay:7s">I will never do it again. I mean that with everything in me.</div>
+  <div class="ap" style="animation-delay:9.5s">I never want to lose you. You are the best thing that happened to me this year.</div>
+  <div class="ap last" style="animation-delay:12s">I’m sorry. I love you.</div>
+</section>
+
+<section class="slide s0" id="end">
+  <div class="emoji">💌</div>
+  <div class="letter" id="letter"></div>
+  <div class="sign" id="sign"></div>
+  <button id="replay">Replay</button>
+</section>
+
+</div>
+<div class="hint">tap to continue</div>
+
+<script>
+const CONFIG={
+  her:"Hannah", me:"xae",
+  talkStart:"2026-06-20",   // about June 20 (edit)
+  together:"2026-10-04",
+  nights:100,               // nights spent talking (edit)
+  mine:123, hers:135,
+  letter:"Hannah,\n\nI don’t need a whole year of stats to know it. You’re my favorite person, my favorite laugh, my favorite everything.\n\nI loved you from the first conversation, and every night since just proved it.\n\nHere’s to many more years. I love you."
+};
+const $=s=>document.querySelector(s), slides=[...document.querySelectorAll('.slide')];
+const day=86400000, now=Date.now();
+const dTog=Math.max(0,Math.floor((now-new Date(CONFIG.together))/day));
+const dTalk=Math.max(0,Math.floor((now-new Date(CONFIG.talkStart))/day));
+$('#cdates').textContent="June 2026 → October 4th 2026 → forever";
+$('#talkdays').textContent="and it’s been "+dTalk+" days of you and me";
+$('#sign').textContent="— "+CONFIG.me;
+/* progress bars */
+const bars=$('#bars');slides.forEach(()=>bars.insertAdjacentHTML('beforeend','<i><b></b></i>'));
+/* floating hearts */
+const hs=['💗','💖','💕','❤️','✨','💘'];
+setInterval(()=>{const s=document.createElement('span');s.textContent=hs[Math.random()*hs.length|0];
+s.style.left=Math.random()*100+'%';s.style.fontSize=14+Math.random()*26+'px';
+s.style.animationDuration=5+Math.random()*5+'s';$('#hearts').appendChild(s);setTimeout(()=>s.remove(),10500)},450);
+/* count up */
+function count(el,to,ms){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms);
+el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+/* love wall */
+(function(){const c=$('#cols'),cols=['#ff4d8d','#ffc857','#ffffff','#ff2e4d','#ffb3d1','#ff7eb6'];
+for(let i=0;i<22;i++){const col=document.createElement('div');col.className='row';
+const d=document.createElement('div');d.className='rin'+(i%2?' r':'');d.style.fontSize=(2.4+Math.random()*1.4)+'vh';d.style.color=cols[i%6];
+d.style.animationDuration=(1.6+Math.random()*1.8)+'s';
+let t='';for(let k=0;k<12;k++)t+='<span>i love you</span>';
+d.innerHTML=t+t;col.appendChild(d);c.appendChild(col)}})();
+/* typewriter */
+let tw;function type(){clearInterval(tw);const el=$('#letter');el.textContent='';let i=0;
+tw=setInterval(()=>{el.textContent=CONFIG.letter.slice(0,++i);if(i>=CONFIG.letter.length)clearInterval(tw)},45)}
+/* navigation */
+const bset=['💗','✨','🌸','🪷','💖','🌺'];
+function burst(x,y,n){for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=bset[Math.random()*bset.length|0];s.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;font-size:'+(16+Math.random()*20)+'px;pointer-events:none;z-index:40';document.body.appendChild(s);const a=Math.random()*6.28,d=60+Math.random()*140;s.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(1.3) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}}
+function confetti(){const cs=['#ff4d8d','#ffc857','#fff','#c77dff','#ff2e4d','#66ccff'];for(let i=0;i<40;i++){const s=document.createElement('i');s.style.cssText='position:fixed;top:-14px;left:'+Math.random()*100+'vw;width:'+(6+Math.random()*7)+'px;height:'+(10+Math.random()*8)+'px;background:'+cs[i%6]+';z-index:35;pointer-events:none';document.body.appendChild(s);s.animate([{transform:'translateY(0) rotate(0)'},{transform:`translate(${Math.random()*120-60}px,105vh) rotate(${Math.random()*900}deg)`}],{duration:1800+Math.random()*1800,delay:Math.random()*400,easing:'ease-in'}).onfinish=()=>s.remove()}}
+setInterval(()=>{const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),u=document.createElementNS(NS,'use'),z=26+Math.random()*44;u.setAttribute('href',Math.random()<.5?'#lotus':'#orchid');s.appendChild(u);s.setAttribute('width',z);s.setAttribute('height',z);s.style.left=Math.random()*100+'%';s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.setProperty('--rot',(Math.random()*720-360)+'deg');s.style.animationDuration=(6+Math.random()*5)+'s';$('#petals').appendChild(s);setTimeout(()=>s.remove(),11500)},1600);
+setInterval(()=>{const s=document.createElement('span');s.textContent='✨';s.style.cssText='position:fixed;z-index:4;pointer-events:none;left:'+Math.random()*95+'vw;top:'+Math.random()*95+'vh;font-size:'+(10+Math.random()*16)+'px';document.body.appendChild(s);s.animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.2) rotate(90deg)'},{opacity:0,transform:'scale(0) rotate(180deg)'}],{duration:1400}).onfinish=()=>s.remove()},2500);
+let cur=-1,timer;
+function go(n){if(n<0)n=0;if(n>=slides.length){n=slides.length-1}
+cur=n;clearTimeout(timer);
+slides.forEach(s=>s.classList.remove('alive'));setTimeout(()=>{if(cur===n)slides[n].classList.add('alive')},2800);
+slides.forEach((s,i)=>s.classList.toggle('on',i===n));
+bars.querySelectorAll('i').forEach((b,i)=>{b.className=i<n?'done':i===n?'cur':'';b.querySelector('b').style.animation='none';void b.offsetWidth;b.querySelector('b').style.animation=''});
+if(n===2){$('#tdays').textContent=0;setTimeout(()=>count($('#tdays'),dTog,1800),500)}
+if(n===3){$('#nights').textContent=0;setTimeout(()=>count($('#nights'),dTalk,1800),500)}
+if(n===4){$('#mine').textContent=0;$('#hers').textContent=0;setTimeout(()=>count($('#mine'),CONFIG.mine,1500),600);setTimeout(()=>count($('#hers'),CONFIG.hers,1500),2300)}
+if(n===5){const el=$('#cnt');el.textContent='123';const t0=performance.now();(function f(t){if(cur!==5)return;const p=Math.min(1,(t-t0)/7500);el.textContent=Math.round(123+807*p*p);if(p<1)requestAnimationFrame(f)})(t0)}
+if(n===7){const el=$('#mis'),s=slides[7];s.classList.remove('shake','thud');el.textContent='9999';setTimeout(()=>{if(cur!==7)return;s.classList.add('shake');const t0=performance.now();(function f(t){if(cur!==7)return;const p=Math.min(1,(t-t0)/2800);el.textContent=Math.max(1,Math.round(9999-9998*Math.pow(p,.35)));if(p<1)requestAnimationFrame(f);else{s.classList.remove('shake');el.textContent='1';s.classList.add('thud')}})(t0)},1200)}
+if(n===9)type();
+const dur=n===5?14000:n===8?26000:n===9?0:9000;document.querySelector('#bars i.cur b').style.animationDuration=(dur||7000)/1000+'s';
+if(dur&&n<slides.length-1)timer=setTimeout(()=>go(n+1),dur)}
+document.addEventListener('click',e=>{burst(e.clientX,e.clientY,4);if(e.target.closest('button'))return;go(e.clientX<innerWidth/3?cur-1:cur+1)});
+let sx=null;document.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+if(Math.abs(dx)>60){go(dx<0?cur+1:cur-1);e.preventDefault()}},{passive:false});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+$('#replay').onclick=()=>go(0);
+go(0);
+</script>
+</body>
+</html>
